@@ -20,7 +20,7 @@ Rather than modifying the existing repositories extensively, a new repository wa
 ---
 
 # Repository 1
-## Heart-Sound-main
+## Heart-Sound
 
 ### Purpose
 
@@ -86,7 +86,7 @@ Embedding Benchmarking
 ---
 
 # Repository 2
-## heart_sound_SupCon-main
+## heart_sound_SupCon
 
 ### Purpose
 
@@ -191,8 +191,8 @@ The progression of the research can be summarized as follows:
 
 | Repository | Primary Contribution | Research Focus |
 |------------|----------------------|----------------|
-| **Heart-Sound-main** | Heart sound preprocessing, MFCC-based experiments, TS2Vec embedding generation and benchmarking | Establishing a robust preprocessing and feature extraction pipeline |
-| **heart_sound_SupCon-main** | Two-stage self-supervised and supervised contrastive learning using TS2Vec | Improving learned representations through contrastive learning |
+| **Heart-Sound** | Heart sound preprocessing, MFCC-based experiments, TS2Vec embedding generation and benchmarking | Establishing a robust preprocessing and feature extraction pipeline |
+| **heart_sound_SupCon** | Two-stage self-supervised and supervised contrastive learning using TS2Vec | Improving learned representations through contrastive learning |
 | **Heart-Sound-Representation-Learning** | Audio-JEPA-based self-supervised representation learning with a modular and extensible architecture | Next-generation predictive representation learning for heart sounds |
 
 Rather than replacing previous work, the new repository consolidates the engineering experience gained from earlier repositories while introducing a fundamentally different learning paradigm. Existing components are reused whenever appropriate, whereas the core learning framework has been redesigned around **Audio-JEPA**, enabling a cleaner, more modular, and more scalable research platform.
