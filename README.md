@@ -298,9 +298,9 @@ The project is organized into multiple research and development phases. Each pha
 |--------|--------|
 | Phase 1 — Literature Review & Domain Understanding | ✅ Complete |
 | Phase 2 — Previous Repository Analysis | ✅ Complete |
-| Phase 3 — Project Architecture & Design | 🚧 In Progress |
-| Phase 4 — Data Preparation & Preprocessing Pipeline | ⏳ Pending |
-| Phase 5 — Dataset Construction | ⏳ Pending |
+| Phase 3 — Project Architecture & Design | ✅ Complete |
+| Phase 4 — Data Preparation & Preprocessing Pipeline | 🚧 In Progress |
+| Phase 5 — Dataset Construction | 🚧 In Progress |
 | Phase 6 — Audio-JEPA Self-Supervised Learning | ⏳ Pending |
 | Phase 7 — Downstream Classification | ⏳ Pending |
 | Phase 8 — Evaluation & Benchmarking | ⏳ Pending |
