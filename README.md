@@ -3,8 +3,9 @@
 
 <p align="center">
 
-Building the next generation of **heart sound representation learning**
-by replacing contrastive learning with **Audio-JEPA (Joint Embedding Predictive Architecture)**.
+A research framework for learning robust heart sound representations using **Audio-JEPA (Joint Embedding Predictive Architecture)**.
+
+Moving beyond contrastive learning toward predictive self-supervised learning for phonocardiogram (PCG) analysis.
 
 </p>
 
@@ -12,53 +13,54 @@ by replacing contrastive learning with **Audio-JEPA (Joint Embedding Predictive 
 
 # Overview
 
-HeartSound-JEPA is a research project focused on learning robust representations from **phonocardiogram (PCG) recordings** using **self-supervised learning**.
+HeartSound-JEPA is a research project focused on learning high-quality representations from **heart sound (PCG) recordings** using modern **self-supervised learning**.
 
-Unlike previous work that relies on **contrastive learning (TS2Vec, SupCon)**, this project adopts the **Audio-JEPA paradigm**, where the model learns by **predicting latent representations of masked audio regions** rather than comparing positive and negative pairs.
+Unlike previous approaches based on **TS2Vec** and **Supervised Contrastive Learning (SupCon)**, this project adopts **Audio-JEPA**, where the model learns by predicting latent representations of masked audio regions instead of relying on positive and negative sample pairs.
 
-The goal is to build a reusable encoder that can later be used for:
+The learned encoder is intended to serve as a general-purpose representation model that can later be adapted for:
 
 - Heart sound classification
-- Disease detection
-- Explainability
-- Mobile heart sound analysis
-- Retrieval
-- Clinical downstream tasks
+- Cardiac abnormality detection
+- Mobile recording analysis
+- Clinical decision support
+- Explainable AI
+- Transfer learning
+- Retrieval tasks
+- Future downstream medical applications
 
 ---
 
-# Motivation
+# Why This Repository?
 
-This repository is **not** a continuation of previous repositories.
+This repository represents the **next research stage** of the heart sound representation learning project.
 
-Instead, it is a complete redesign intended to provide:
+Instead of extending previous repositories that were centered around **TS2Vec** and **contrastive learning**, a new repository was created to provide:
 
-- cleaner architecture
-- modular codebase
+- a cleaner architecture
+- modular implementation
 - reproducible experiments
-- easier future research
-- support for multiple datasets
-- Audio-JEPA instead of TS2Vec
+- easier maintenance
+- future scalability
+- support for Audio-JEPA
+- standardized preprocessing and evaluation
 
-The previous repositories contained valuable research and experimental implementations, but over time they became difficult to extend because preprocessing, training, evaluation, and experiments were tightly coupled.
-
-This repository rebuilds the pipeline from the ground up while reusing validated components whenever appropriate.
+Previous repositories remain preserved as historical research milestones and reference implementations.
 
 ---
 
-# Main Contributions
+# Main Features
 
-- Audio-JEPA pretraining pipeline
-- EMA Teacher Encoder
+- Audio-JEPA self-supervised pretraining
+- EMA Target Encoder
 - Predictor Network
-- Self-supervised masked prediction
+- Masked latent prediction
+- Unified preprocessing pipeline
 - Multi-dataset support
 - Phone recording preprocessing
-- Dataset indexing system
-- Modular preprocessing
-- Evaluation pipeline
-- Explainability support
-- Production-ready project structure
+- Modular dataset builder
+- Explainability modules
+- Evaluation framework
+- Future-ready research architecture
 
 ---
 
@@ -70,18 +72,18 @@ This repository rebuilds the pipeline from the ground up while reusing validated
 <img src="docs/architecture/Phase%201.png" width="900">
 </p>
 
-This stage prepares raw recordings from multiple datasets into a unified training format.
+This phase prepares recordings from multiple datasets into a standardized training format.
 
-Steps include:
+Main steps include:
 
-- loading recordings
-- preprocessing
-- segmentation
-- quality assessment
-- optional augmentation
-- spectrogram generation
-- metadata creation
-- dataset indexing
+- Audio loading
+- Signal preprocessing
+- Segmentation
+- Quality assessment
+- Optional augmentation
+- Mel spectrogram generation
+- Metadata generation
+- Dataset indexing
 
 ---
 
@@ -91,14 +93,17 @@ Steps include:
 <img src="docs/architecture/Phase%202.png" width="900">
 </p>
 
-During self-supervised learning:
+The model learns meaningful representations without labels.
 
-- Context Encoder processes visible regions.
-- Target Encoder processes masked regions.
-- Predictor estimates latent representations.
-- Teacher weights are updated using EMA.
+Components include:
 
-No labels are required during this stage.
+- Context Encoder
+- Target Encoder
+- Predictor
+- EMA Teacher Updates
+- JEPA Loss
+
+The encoder learns to predict hidden representations rather than reconstructing the signal or comparing positive and negative pairs.
 
 ---
 
@@ -108,15 +113,60 @@ No labels are required during this stage.
 <img src="docs/architecture/Phase%203.png" width="900">
 </p>
 
-After pretraining:
+After self-supervised pretraining, the learned encoder is reused for downstream tasks.
 
-- Encoder weights are frozen or fine-tuned.
-- Global pooling generates embeddings.
-- Classifier predicts:
-  - Normal
-  - Abnormal
+Current downstream task:
 
-Additional downstream tasks can easily be added.
+- Normal vs Abnormal heart sound classification
+
+Future downstream tasks can be integrated without modifying the pretrained encoder.
+
+---
+
+# Overall Pipeline
+
+```text
+Raw Audio
+      │
+      ▼
+Audio Preprocessing
+      │
+      ▼
+Segmentation
+      │
+      ▼
+Quality Assessment
+      │
+      ▼
+Optional Augmentation
+      │
+      ▼
+Mel Spectrogram Generation
+      │
+      ▼
+Dataset Builder
+      │
+      ▼
+HeartSoundDataset
+      │
+      ▼
+Audio-JEPA Pretraining
+      │
+      ▼
+Encoder Embeddings
+      │
+      ▼
+Pooling
+      │
+      ▼
+Classifier
+      │
+      ▼
+Evaluation
+      │
+      ▼
+Inference
+```
 
 ---
 
@@ -148,58 +198,14 @@ HeartSound-JEPA/
 
 ---
 
-# Planned Pipeline
-
-```text
-Raw Audio
-      │
-      ▼
-Audio Preprocessing
-      │
-      ▼
-Segmentation
-      │
-      ▼
-Quality Assessment
-      │
-      ▼
-Augmentation (optional)
-      │
-      ▼
-Mel Spectrogram
-      │
-      ▼
-Dataset Builder
-      │
-      ▼
-HeartSoundDataset
-      │
-      ▼
-Audio-JEPA Pretraining
-      │
-      ▼
-Encoder Embeddings
-      │
-      ▼
-Classifier Training
-      │
-      ▼
-Evaluation
-      │
-      ▼
-Inference
-```
-
----
-
-# Datasets
+# Supported Datasets
 
 The framework is designed to support multiple heart sound datasets, including:
 
 - PhysioNet/CinC 2016
 - HeartWave Dataset
-- Future custom datasets
-- Smartphone recordings
+- Future research datasets
+- Smartphone heart sound recordings
 
 ---
 
@@ -207,50 +213,79 @@ The framework is designed to support multiple heart sound datasets, including:
 
 | Module | Status |
 |---------|--------|
-| Project Structure | ✅ |
-| Documentation | ✅ |
-| Audio Preprocessing | 🚧 |
-| Dataset Builder | 🚧 |
-| Audio-JEPA Encoder | 🚧 |
-| Predictor | 🚧 |
-| EMA Teacher | 🚧 |
-| Pretraining | 🚧 |
-| Classifier | 🚧 |
-| Evaluation | 🚧 |
-| Explainability | 🚧 |
+| Repository Structure | ✅ Complete |
+| Documentation | ✅ Complete |
+| Audio Preprocessing | 🚧 In Progress |
+| Dataset Builder | 🚧 In Progress |
+| Audio-JEPA Encoder | 🚧 Planned |
+| Predictor Network | 🚧 Planned |
+| EMA Target Encoder | 🚧 Planned |
+| JEPA Training | 🚧 Planned |
+| Classifier Training | 🚧 Planned |
+| Evaluation | 🚧 Planned |
+| Explainability | 🚧 Planned |
 
 ---
 
 # Roadmap
 
-- [x] Create repository
-- [x] Design architecture
-- [x] Modular project structure
+- [x] Design project architecture
+- [x] Create modular repository
+- [x] Documentation
 - [ ] Audio preprocessing
 - [ ] Dataset builder
+- [ ] Mel spectrogram pipeline
 - [ ] Audio-JEPA encoder
-- [ ] EMA target encoder
-- [ ] Predictor network
+- [ ] Target encoder
+- [ ] Predictor
+- [ ] EMA updates
 - [ ] JEPA loss
 - [ ] Self-supervised pretraining
-- [ ] Linear probing
-- [ ] Fine tuning
+- [ ] Classifier training
+- [ ] Evaluation
 - [ ] Explainability
-- [ ] Mobile recording evaluation
+- [ ] Mobile recording inference
 - [ ] Benchmark against TS2Vec
-- [ ] Research paper
+- [ ] Research publication
+
+---
+
+# Documentation
+
+Detailed project documentation is available in the **docs/** directory.
+
+| Document | Description |
+|-----------|-------------|
+| **docs/ARCHITECTURE_EVOLUTION.md** | Research evolution, previous repositories, design decisions, architecture transition, and code reuse strategy |
+| **docs/ARCHITECTURE.md** *(Coming Soon)* | Complete system architecture |
+| **docs/PIPELINE.md** *(Coming Soon)* | End-to-end preprocessing and training pipeline |
+| **docs/DATASETS.md** *(Coming Soon)* | Dataset preparation and organization |
+| **docs/TRAINING.md** *(Coming Soon)* | Training procedures and configuration |
+
+---
+
+# Research Direction
+
+This repository explores the transition from **contrastive representation learning** toward **predictive representation learning** for heart sound analysis.
+
+The central research objective is to investigate whether **Audio-JEPA** can learn more informative and transferable heart sound representations than previous approaches such as TS2Vec and Supervised Contrastive Learning.
 
 ---
 
 # Acknowledgements
 
-This repository builds upon insights obtained from previous internal research projects involving:
+This work builds upon previous internal research involving:
 
-- TS2Vec-based heart sound representation learning
+- Heart sound preprocessing
+- TS2Vec representation learning
 - Supervised Contrastive Learning (SupCon)
 
-Several preprocessing ideas and evaluation methodologies are reused and extended.
+Validated preprocessing techniques and engineering practices are reused whenever appropriate, while the core learning framework has been redesigned around Audio-JEPA.
 
-The implementation itself is a complete redesign centered around the Audio-JEPA learning paradigm.
+For detailed information about the evolution of the project, previous repositories, and code reuse strategy, please refer to:
+
+**📖 `docs/ARCHITECTURE_EVOLUTION.md`**
 
 
+
+> *HeartSound-JEPA is an ongoing research project investigating predictive self-supervised learning for robust heart sound representation learning.*
