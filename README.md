@@ -253,20 +253,4 @@ Several preprocessing ideas and evaluation methodologies are reused and extended
 
 The implementation itself is a complete redesign centered around the Audio-JEPA learning paradigm.
 
----
 
-# License
-
-This repository is intended for academic research and educational purposes.
-
----
-
-# Author
-
-**Ranim Mohareb**
-
-AI Researcher • Full Stack Engineer • Deep Learning Researcher
-
-Alexandria, Egypt
-
----
