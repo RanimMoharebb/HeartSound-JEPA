@@ -143,6 +143,63 @@ Evaluation
 
 ---
 
+
+# Repository Lineage
+
+The current repository is the result of the natural evolution of previous research efforts rather than an independent project developed from scratch.
+
+Each repository addressed a different research question and contributed specific components that were either preserved, improved, or replaced in the next stage.
+
+```text
+                           Research Evolution
+
+        Heart-Sound-main
+  (Preprocessing + MFCC + TS2Vec Embeddings)
+                     │
+                     │
+      Reused preprocessing components
+      Improved understanding of PCG signals
+                     │
+                     ▼
+      heart_sound_SupCon-main
+(TS2Vec + Supervised Contrastive Learning)
+                     │
+                     │
+     Reused training workflow
+     Reused evaluation strategy
+     Reused preprocessing concepts
+                     │
+                     ▼
+ Heart-Sound-Representation-Learning
+      (Audio-JEPA Representation Learning)
+
+        ✓ Modular Architecture
+        ✓ Audio-JEPA Pretraining
+        ✓ EMA Target Encoder
+        ✓ Predictor Network
+        ✓ Mel Spectrogram Pipeline
+        ✓ Dataset Builder
+        ✓ Unified Preprocessing
+        ✓ Improved Evaluation
+        ✓ Explainability Modules
+        ✓ Future Research Platform
+```
+
+## Evolution Summary
+
+The progression of the research can be summarized as follows:
+
+| Repository | Primary Contribution | Research Focus |
+|------------|----------------------|----------------|
+| **Heart-Sound-main** | Heart sound preprocessing, MFCC-based experiments, TS2Vec embedding generation and benchmarking | Establishing a robust preprocessing and feature extraction pipeline |
+| **heart_sound_SupCon-main** | Two-stage self-supervised and supervised contrastive learning using TS2Vec | Improving learned representations through contrastive learning |
+| **Heart-Sound-Representation-Learning** | Audio-JEPA-based self-supervised representation learning with a modular and extensible architecture | Next-generation predictive representation learning for heart sounds |
+
+Rather than replacing previous work, the new repository consolidates the engineering experience gained from earlier repositories while introducing a fundamentally different learning paradigm. Existing components are reused whenever appropriate, whereas the core learning framework has been redesigned around **Audio-JEPA**, enabling a cleaner, more modular, and more scalable research platform.
+
+---
+
+
 # Why Create a New Repository?
 
 Although both repositories contain valuable work, the objective of this research has changed significantly.
