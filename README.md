@@ -290,7 +290,7 @@ The framework is designed to support multiple heart sound datasets, including:
 
 ---
 
-# 🚀 Project Status
+# Project Status
 
 The project is organized into multiple research and development phases. Each phase represents a major milestone in the evolution of the project.
 
@@ -309,7 +309,7 @@ The project is organized into multiple research and development phases. Each pha
 
 ---
 
-## 📌 Current Focus
+## Current Focus
 
 The current work is focused on **Phase 3 — Project Architecture & Design**, including:
 
@@ -322,7 +322,7 @@ The current work is focused on **Phase 3 — Project Architecture & Design**, in
 
 ---
 
-## 🗺️ Development Roadmap
+## Development Roadmap
 
 ### ✅ Phase 1 — Literature Review & Domain Understanding
 - Study heart sound analysis literature
