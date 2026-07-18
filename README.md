@@ -290,44 +290,101 @@ The framework is designed to support multiple heart sound datasets, including:
 
 ---
 
-# Project Status
+# 🚀 Project Status
 
-| Module | Status |
-|---------|--------|
-| Repository Structure | ✅ Complete |
-| Documentation | ✅ Complete |
-| Audio Preprocessing | 🚧 In Progress |
-| Dataset Builder | 🚧 In Progress |
-| Audio-JEPA Encoder | 🚧 Planned |
-| Predictor Network | 🚧 Planned |
-| EMA Target Encoder | 🚧 Planned |
-| JEPA Training | 🚧 Planned |
-| Classifier Training | 🚧 Planned |
-| Evaluation | 🚧 Planned |
-| Explainability | 🚧 Planned |
+The project is organized into multiple research and development phases. Each phase represents a major milestone in the evolution of the project.
+
+| Phase | Status |
+|--------|--------|
+| Phase 1 — Literature Review & Domain Understanding | ✅ Complete |
+| Phase 2 — Previous Repository Analysis | ✅ Complete |
+| Phase 3 — Project Architecture & Design | 🚧 In Progress |
+| Phase 4 — Data Preparation & Preprocessing Pipeline | ⏳ Pending |
+| Phase 5 — Dataset Construction | ⏳ Pending |
+| Phase 6 — Audio-JEPA Self-Supervised Learning | ⏳ Pending |
+| Phase 7 — Downstream Classification | ⏳ Pending |
+| Phase 8 — Evaluation & Benchmarking | ⏳ Pending |
+| Phase 9 — Explainability & Visualization | ⏳ Pending |
+| Phase 10 — Inference & Deployment | ⏳ Pending |
 
 ---
 
-# Roadmap
+## 📌 Current Focus
 
-- [x] Design project architecture
-- [x] Create modular repository
-- [x] Documentation
-- [ ] Audio preprocessing
-- [ ] Dataset builder
-- [ ] Mel spectrogram pipeline
-- [ ] Audio-JEPA encoder
-- [ ] Target encoder
-- [ ] Predictor
-- [ ] EMA updates
-- [ ] JEPA loss
-- [ ] Self-supervised pretraining
-- [ ] Classifier training
-- [ ] Evaluation
-- [ ] Explainability
-- [ ] Mobile recording inference
-- [ ] Benchmark against TS2Vec
-- [ ] Research publication
+The current work is focused on **Phase 3 — Project Architecture & Design**, including:
+
+- Designing the complete Audio-JEPA pipeline
+- Defining the project architecture
+- Identifying reusable components from previous repositories
+- Planning the preprocessing workflow
+- Designing the training and evaluation framework
+- Preparing the repository structure for implementation
+
+---
+
+## 🗺️ Development Roadmap
+
+### ✅ Phase 1 — Literature Review & Domain Understanding
+- Study heart sound analysis literature
+- Understand PCG signal characteristics
+- Review self-supervised learning methods
+
+### ✅ Phase 2 — Previous Repository Analysis
+- Analyze **Heart-Sound-main**
+- Analyze **heart_sound_SupCon-main**
+- Identify reusable modules
+- Compare previous pipelines
+
+### 🚧 Phase 3 — Project Architecture & Design
+- Design the Audio-JEPA architecture
+- Define preprocessing modules
+- Design training pipeline
+- Design evaluation framework
+
+### ⏳ Phase 4 — Data Preparation & Preprocessing Pipeline
+- Audio preprocessing
+- Signal segmentation
+- Quality assessment
+- Phone-to-PCG processing
+- Mel spectrogram generation
+
+### ⏳ Phase 5 — Dataset Construction
+- Dataset Builder
+- Dataset Index
+- HeartSoundDataset
+- Data splits
+- Data augmentation
+
+### ⏳ Phase 6 — Audio-JEPA Self-Supervised Learning
+- Encoder
+- Target Encoder
+- Predictor
+- EMA updates
+- JEPA loss
+- Pretraining
+
+### ⏳ Phase 7 — Downstream Classification
+- Pooling strategies
+- Linear classifier
+- Fine-tuning experiments
+
+### ⏳ Phase 8 — Evaluation & Benchmarking
+- Performance metrics
+- ROC curves
+- Confusion matrix
+- Embedding visualization
+- Baseline comparison
+
+### ⏳ Phase 9 — Explainability & Visualization
+- Grad-CAM
+- Attention maps
+- Feature visualization
+
+### ⏳ Phase 10 — Inference & Deployment
+- Prediction pipeline
+- Mobile recording inference
+- Checkpoint loading
+- Model export
 
 ---
 
