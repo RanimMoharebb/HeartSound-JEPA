@@ -367,6 +367,3 @@ For detailed information about the evolution of the project, previous repositori
 
 **📖 `docs/ARCHITECTURE_EVOLUTION.md`**
 
-
-
-> *HeartSound-JEPA is an ongoing research project investigating predictive self-supervised learning for robust heart sound representation learning.*
