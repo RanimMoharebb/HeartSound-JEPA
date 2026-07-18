@@ -274,16 +274,8 @@ HeartSound-JEPA/
 │   ├── plots/
 │   └── predictions/
 │
-├── notebooks/
-│
-└── extra/
-    ├── data/
-    ├── docs/
-    ├── embeddings/
-    ├── evaluation/
-    ├── modelss/
-    ├── preprocessingg/
-    └── training/
+└── notebooks/
+
 ```
 ---
 
