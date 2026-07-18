@@ -174,28 +174,117 @@ Inference
 
 ```text
 HeartSound-JEPA/
-
+│
+├── .gitignore
+├── main.py
+├── README.md
+├── requirements.txt
+│
 ├── configs/
+│   ├── dataset.yaml
+│   ├── model.yaml
+│   └── train.yaml
+│
 ├── data/
+│   ├── raw/
+│   ├── processed/
+│   │   ├── checkpoints/
+│   │   ├── signals/
+│   │   └── spectrograms/
+│   ├── metadata/
+│   └── splits/
+│
 ├── database/
+│   ├── database.py
+│   ├── schema.py
+│   ├── queries.py
+│   ├── insert.py
+│   ├── migrate.py
+│   └── __init__.py
+│
 ├── preprocessing/
+│   ├── audio_preprocessing.py
+│   ├── segmentation.py
+│   ├── augmentation.py
+│   ├── mel_spectrogram.py
+│   ├── dataset_merger.py
+│   ├── dataset_builder.py
+│   ├── dataset_index.py
+│   ├── quality_assessment.py
+│   ├── pcgify_phone_audio.py
+│   └── preprocess_dataset.py
+│
 ├── datasets/
+│   ├── heart_sound_dataset.py
+│   └── masking.py
+│
 ├── models/
+│   ├── encoder.py
+│   ├── target_encoder.py
+│   ├── predictor.py
+│   ├── pooling.py
+│   └── classifier.py
+│
 ├── training/
+│   ├── train_jepa.py
+│   ├── train_classifier.py
+│   ├── ema.py
+│   └── losses.py
+│
 ├── evaluation/
+│   ├── evaluate.py
+│   ├── metrics.py
+│   ├── roc_curve.py
+│   ├── confusion_matrix.py
+│   └── embedding_visualization.py
+│
 ├── explainability/
+│   ├── gradcam.py
+│   ├── attention_maps.py
+│   └── feature_maps.py
+│
 ├── inference/
+│   ├── predict.py
+│   └── recording_inference.py
+│
 ├── utils/
+│   ├── config.py
+│   ├── logger.py
+│   ├── checkpoint.py
+│   ├── seed.py
+│   └── device.py
+│
+├── tests/
+│   ├── test_preprocessing.py
+│   ├── test_dataset.py
+│   ├── test_model.py
+│   └── test_training.py
+│
+├── docs/
+│   ├── ARCHITECTURE_EVOLUTION.md
+│   └── architecture/
+│       ├── Phase 1.png
+│       ├── Phase 2.png
+│       └── Phase 3.png
+│
 ├── checkpoints/
 ├── outputs/
+│   ├── figures/
+│   ├── logs/
+│   ├── plots/
+│   └── predictions/
+│
 ├── notebooks/
-├── tests/
-├── docs/
-├── main.py
-├── requirements.txt
-└── README.md
+│
+└── extra/
+    ├── data/
+    ├── docs/
+    ├── embeddings/
+    ├── evaluation/
+    ├── modelss/
+    ├── preprocessingg/
+    └── training/
 ```
-
 ---
 
 # Supported Datasets
