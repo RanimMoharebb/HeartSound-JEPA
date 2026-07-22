@@ -1,443 +1,427 @@
-# Heart Sound Classification using Audio-JEPA
-## System Architecture & Implementation Plan
+# HeartSound-JEPA
+### Self-Supervised Heart Sound Representation Learning using Audio-JEPA
 
-This document describes the proposed heart sound classification framework developed by integrating the preprocessing pipeline from the Medical Heart Sound Classification project with the temporal representation learning backbone from the TS2Vec Heart Sound project, while replacing the original contrastive learning framework with a modern Audio-JEPA self-supervised learning approach.
+<p align="center">
+
+A research framework for learning robust heart sound representations using **Audio-JEPA (Joint Embedding Predictive Architecture)**.
+
+Moving beyond contrastive learning toward predictive self-supervised learning for phonocardiogram (PCG) analysis.
+
+</p>
 
 ---
 
-# Project Goal
+# Overview
 
-The objective is to build a robust heart sound classification system capable of learning meaningful cardiac representations from large collections of unlabeled phonocardiogram (PCG) recordings.
+HeartSound-JEPA is a research project focused on learning high-quality representations from **heart sound (PCG) recordings** using modern **self-supervised learning**.
 
-The proposed framework consists of three stages:
+Unlike previous approaches based on **TS2Vec** and **Supervised Contrastive Learning (SupCon)**, this project adopts **Audio-JEPA**, where the model learns by predicting latent representations of masked audio regions instead of relying on positive and negative sample pairs.
 
-1. Heart sound preprocessing
-2. Audio-JEPA self-supervised pretraining
-3. Supervised fine-tuning for heart sound classification
+The learned encoder is intended to serve as a general-purpose representation model that can later be adapted for:
+
+- Heart sound classification
+- Cardiac abnormality detection
+- Mobile recording analysis
+- Clinical decision support
+- Explainable AI
+- Transfer learning
+- Retrieval tasks
+- Future downstream medical applications
+
+---
+
+# Why This Repository?
+
+This repository represents the **next research stage** of the heart sound representation learning project.
+
+Instead of extending previous repositories that were centered around **TS2Vec** and **contrastive learning**, a new repository was created to provide:
+
+- a cleaner architecture
+- modular implementation
+- reproducible experiments
+- easier maintenance
+- future scalability
+- support for Audio-JEPA
+- standardized preprocessing and evaluation
+
+Previous repositories remain preserved as historical research milestones and reference implementations.
+
+---
+
+# Main Features
+
+- Audio-JEPA self-supervised pretraining
+- EMA Target Encoder
+- Predictor Network
+- Masked latent prediction
+- Unified preprocessing pipeline
+- Multi-dataset support
+- Phone recording preprocessing
+- Modular dataset builder
+- Explainability modules
+- Evaluation framework
+- Future-ready research architecture
+
+---
+
+# Project Architecture
+
+## Phase 1 — Dataset Preparation
+
+<p align="center">
+<img src="docs/architecture/Phase%201.png" width="900">
+</p>
+
+This phase prepares recordings from multiple datasets into a standardized training format.
+
+Main steps include:
+
+- Audio loading
+- Signal preprocessing
+- Segmentation
+- Quality assessment
+- Optional augmentation
+- Mel spectrogram generation
+- Metadata generation
+- Dataset indexing
+
+---
+
+## Phase 2 — Audio-JEPA Pretraining
+
+<p align="center">
+<img src="docs/architecture/Phase%202.png" width="900">
+</p>
+
+The model learns meaningful representations without labels.
+
+Components include:
+
+- Context Encoder
+- Target Encoder
+- Predictor
+- EMA Teacher Updates
+- JEPA Loss
+
+The encoder learns to predict hidden representations rather than reconstructing the signal or comparing positive and negative pairs.
+
+---
+
+## Phase 3 — Downstream Classification
+
+<p align="center">
+<img src="docs/architecture/Phase%203.png" width="900">
+</p>
+
+After self-supervised pretraining, the learned encoder is reused for downstream tasks.
+
+Current downstream task:
+
+- Normal vs Abnormal heart sound classification
+
+Future downstream tasks can be integrated without modifying the pretrained encoder.
 
 ---
 
 # Overall Pipeline
 
 ```text
-Raw PCG Recordings
-        │
-        ▼
-Heart Sound Preprocessing
-        │
-        ├── Band-pass Filtering
-        ├── Resampling
-        ├── Normalization
-        ├── Segmentation
-        └── Mel Spectrogram Generation
-        │
-        ▼
-Mel Spectrogram Dataset
-        │
-        ▼
-Stage 1
-Audio-JEPA Pretraining
-        │
-        ├── Random Patch Masking
-        ├── Context Encoder
-        ├── EMA Target Encoder
-        ├── Predictor
-        └── Latent Prediction Loss
-        │
-        ▼
-Pretrained Encoder
-        │
-        ▼
-Stage 2
-Supervised Fine-Tuning
-        │
-        ├── Classification Head
-        ├── Cross-Entropy Loss
-        └── Heart Sound Classification
-        │
-        ▼
-Prediction
-        │
-        ▼
-Explainability (Grad-CAM)
-```
-
----
-
-# Heart Sound Preprocessing
-
-The preprocessing stage combines the robust signal processing pipeline developed in the Medical Heart Sound Classification repository.
-
-## Pipeline
-
-```text
-Raw PCG
-    │
-    ▼
-Band-pass Filtering
-    │
-    ▼
-Noise Reduction
-    │
-    ▼
-Normalization
-    │
-    ▼
+Raw Audio
+      │
+      ▼
+Audio Preprocessing
+      │
+      ▼
 Segmentation
-    │
-    ▼
-Fixed-Length Samples
-    │
-    ▼
+      │
+      ▼
+Quality Assessment
+      │
+      ▼
+Optional Augmentation
+      │
+      ▼
 Mel Spectrogram Generation
+      │
+      ▼
+Dataset Builder
+      │
+      ▼
+HeartSoundDataset
+      │
+      ▼
+Audio-JEPA Pretraining
+      │
+      ▼
+Encoder Embeddings
+      │
+      ▼
+Pooling
+      │
+      ▼
+Classifier
+      │
+      ▼
+Evaluation
+      │
+      ▼
+Inference
 ```
 
 ---
 
-## Main Components
-
-```
-audio_preprocessing.py
-
-preprocess_pipeline.py
-
-segmentation.py
-
-preprocess_pcg.py
-```
-
----
-
-## Responsibilities
-
-- Reading PCG recordings
-- Signal denoising
-- Band-pass filtering
-- Normalization
-- Heart cycle segmentation
-- Fixed-length sample generation
-- Mel spectrogram conversion
-
----
-
-# Audio-JEPA Self-Supervised Learning
-
-Instead of contrastive learning, the proposed framework adopts Audio-JEPA for representation learning.
-
-The model predicts latent representations of masked regions rather than reconstructing the original signal.
-
----
-
-## Pipeline
+# Repository Structure
 
 ```text
-Mel Spectrogram
-        │
-        ▼
-Random Patch Masking
-        │
-   ┌────┴────┐
-   │         │
-   ▼         ▼
-Visible     Full
-Patches   Spectrogram
-   │         │
-   ▼         ▼
-Context   EMA Target
-Encoder    Encoder
-   │         │
-   ▼         ▼
-Predictor Target Embedding
-      │       │
-      └──┬────┘
-         ▼
-Latent Prediction Loss
-         │
-         ▼
-Pretrained Encoder
-```
-
----
-
-## Main Components
-
-```
-Context Encoder
-
-EMA Target Encoder
-
-Predictor
-
-Latent Prediction Loss
-```
-
----
-
-## Training Objective
-
-The network minimizes the L2 distance between
-
-- Predicted latent representation
-- Target latent representation
-
-instead of reconstructing the input spectrogram.
-
----
-
-# Fine-Tuning
-
-After self-supervised learning,
-
-- the Predictor is discarded
-- the EMA Target Encoder is discarded
-
-Only the pretrained encoder is retained.
-
-A lightweight classification head is attached for supervised learning.
-
----
-
-## Pipeline
-
-```text
-Pretrained Encoder
-        │
-        ▼
-Classification Head
-        │
-        ▼
-Normal / Abnormal
-```
-
----
-
-# Explainability
-
-To improve model interpretability, Grad-CAM is incorporated during evaluation.
-
-The generated heatmaps highlight the spectrogram regions that contribute most to the final prediction.
-
----
-
-# Components Reused
-
-## From the Medical Heart Sound Classification Project
-
-```
-audio_preprocessing.py
-
-preprocess_pipeline.py
-
-segmentation.py
-
-preprocess_pcg.py
-```
-
-The preprocessing pipeline is reused with minor modifications to generate Mel spectrograms suitable for Audio-JEPA training.
-
----
-
-## From the TS2Vec Heart Sound Project
-
-```
-model.py
-```
-
-Only the temporal encoder architecture is retained.
-
-The original contrastive learning framework, projection head, and training strategy are completely replaced by Audio-JEPA.
-
----
-
-# New Modules
-
-## Data Processing
-
-```
-mel_spectrogram.py
-```
-
-Generate Mel spectrograms for Audio-JEPA training.
-
----
-
-```
-dataset_builder.py
-```
-
-Prepare unlabeled and labeled datasets for self-supervised and supervised stages.
-
----
-
-```
-augmentation.py
-```
-
-Audio augmentations including
-
-- Time masking
-- Frequency masking
-- Time shifting
-- Gaussian noise
-- Random cropping
-
----
-
-# Audio-JEPA
-
-```
-context_encoder.py
-```
-
-Processes visible spectrogram patches.
-
----
-
-```
-target_encoder.py
-```
-
-EMA-updated encoder producing target embeddings.
-
----
-
-```
-predictor.py
-```
-
-Predicts latent representations of masked patches.
-
----
-
-```
-mask_generator.py
-```
-
-Generates random masking patterns for Audio-JEPA.
-
----
-
-```
-jepa_loss.py
-```
-
-Computes latent prediction loss.
-
----
-
-```
-pretrain.py
-```
-
-Complete Audio-JEPA pretraining pipeline.
-
----
-
-# Classification
-
-```
-classifier.py
-```
-
-Fine-tunes the pretrained encoder.
-
----
-
-```
-train_classifier.py
-```
-
-Supervised training using labeled PCG recordings.
-
----
-
-```
-inference.py
-```
-
-Inference using only the pretrained encoder and classifier.
-
----
-
-# Explainability
-
-```
-gradcam.py
-```
-
-Generate Grad-CAM heatmaps for spectrogram visualization.
-
----
-
-# Evaluation
-
-```
-evaluation.py
-```
-
-Compute
-
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- ROC-AUC
-- Sensitivity
-- Specificity
-
----
-
-# Final Project Structure
-
-```text
-HeartSoundResearch
+HeartSound-JEPA/
 │
-├── preprocessing
+├── .gitignore
+├── main.py
+├── README.md
+├── requirements.txt
+│
+├── configs/
+│   ├── dataset.yaml
+│   ├── model.yaml
+│   └── train.yaml
+│
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   │   ├── checkpoints/
+│   │   ├── signals/
+│   │   └── spectrograms/
+│   ├── metadata/
+│   └── splits/
+│
+├── database/
+│   ├── database.py
+│   ├── schema.py
+│   ├── queries.py
+│   ├── insert.py
+│   ├── migrate.py
+│   └── __init__.py
+│
+├── preprocessing/
 │   ├── audio_preprocessing.py
-│   ├── preprocess_pipeline.py
 │   ├── segmentation.py
-│   ├── preprocess_pcg.py
-│   ├── mel_spectrogram.py
 │   ├── augmentation.py
-│   └── dataset_builder.py
+│   ├── mel_spectrogram.py
+│   ├── dataset_merger.py
+│   ├── dataset_builder.py
+│   ├── dataset_index.py
+│   ├── quality_assessment.py
+│   ├── pcgify_phone_audio.py
+│   └── preprocess_dataset.py
 │
-├── models
-│   ├── model.py
-│   ├── context_encoder.py
+├── datasets/
+│   ├── heart_sound_dataset.py
+│   └── masking.py
+│
+├── models/
+│   ├── encoder.py
 │   ├── target_encoder.py
 │   ├── predictor.py
-│   ├── mask_generator.py
-│   └── jepa_loss.py
+│   ├── pooling.py
+│   └── classifier.py
 │
-├── training
-│   ├── pretrain.py
-│   ├── classifier.py
+├── training/
+│   ├── train_jepa.py
 │   ├── train_classifier.py
-│   └── inference.py
+│   ├── ema.py
+│   └── losses.py
 │
-├── explainability
-│   └── gradcam.py
+├── evaluation/
+│   ├── evaluate.py
+│   ├── metrics.py
+│   ├── roc_curve.py
+│   ├── confusion_matrix.py
+│   └── embedding_visualization.py
 │
-├── evaluation
-│   └── evaluation.py
+├── explainability/
+│   ├── gradcam.py
+│   ├── attention_maps.py
+│   └── feature_maps.py
 │
-└── datasets
+├── inference/
+│   ├── predict.py
+│   └── recording_inference.py
+│
+├── utils/
+│   ├── config.py
+│   ├── logger.py
+│   ├── checkpoint.py
+│   ├── seed.py
+│   └── device.py
+│
+├── tests/
+│   ├── test_preprocessing.py
+│   ├── test_dataset.py
+│   ├── test_model.py
+│   └── test_training.py
+│
+├── docs/
+│   ├── ARCHITECTURE_EVOLUTION.md
+│   └── architecture/
+│       ├── Phase 1.png
+│       ├── Phase 2.png
+│       └── Phase 3.png
+│
+├── checkpoints/
+├── outputs/
+│   ├── figures/
+│   ├── logs/
+│   ├── plots/
+│   └── predictions/
+│
+└── notebooks/
+
 ```
+---
+
+# Supported Datasets
+
+The framework is designed to support multiple heart sound datasets, including:
+
+- PhysioNet/CinC 2016
+- HeartWave Dataset
+- Future research datasets
+- Smartphone heart sound recordings
 
 ---
 
-# Research Contributions
+# Project Status
 
-Compared to previous heart sound classification approaches, the proposed framework introduces:
+The project is organized into multiple research and development phases. Each phase represents a major milestone in the evolution of the project.
 
-- Audio-JEPA self-supervised learning
-- Learning from unlabeled PCG recordings
-- Latent representation prediction instead of signal reconstruction
-- No contrastive learning or negative sample pairs
-- TS2Vec-based temporal encoder within the Audio-JEPA framework
-- Mel spectrogram-based cardiac representation learning
-- End-to-end fine-tuning for heart sound classification
-- Grad-CAM explainability for model interpretation
-- Robust transfer learning from self-supervised pretraining
+| Phase | Status |
+|--------|--------|
+| Phase 1 — Literature Review & Domain Understanding | ✅ Complete |
+| Phase 2 — Previous Repository Analysis | ✅ Complete |
+| Phase 3 — Project Architecture & Design | ✅ Complete |
+| Phase 4 — Migration Plan | 🚧 In Progress |
+| Phase 5 — Data Preparation & Preprocessing Pipeline | ⏳ Pending |
+| Phase 6 — Dataset Construction | ⏳ Pending |
+| Phase 7 — Audio-JEPA Self-Supervised Learning | ⏳ Pending |
+| Phase 8 — Downstream Classification | ⏳ Pending |
+| Phase 9 — Evaluation & Benchmarking | ⏳ Pending |
+| Phase 10 — Explainability & Visualization | ⏳ Pending |
+| Phase 11 — Inference & Deployment | ⏳ Pending |
 
-The proposed architecture provides a scalable and modern foundation for heart sound analysis while reducing dependence on large labeled datasets and improving representation quality through predictive self-supervised learning.
+---
+
+## Current Focus
+
+The current work is focused on **Phase 3 — Project Architecture & Design**, including:
+
+- Designing the complete Audio-JEPA pipeline
+- Defining the project architecture
+- Identifying reusable components from previous repositories
+- Planning the preprocessing workflow
+- Designing the training and evaluation framework
+- Preparing the repository structure for implementation
+
+---
+
+## Development Roadmap
+
+### ✅ Phase 1 — Literature Review & Domain Understanding
+- Study heart sound analysis literature
+- Understand PCG signal characteristics
+- Review self-supervised learning methods
+
+### ✅ Phase 2 — Previous Repository Analysis
+- Analyze **Heart-Sound-main**
+- Analyze **heart_sound_SupCon-main**
+- Identify reusable modules
+- Compare previous pipelines
+
+### 🚧 Phase 3 — Project Architecture & Design
+- Design the Audio-JEPA architecture
+- Define preprocessing modules
+- Design training pipeline
+- Design evaluation framework
+
+### ⏳ Phase 4 — Data Preparation & Preprocessing Pipeline
+- Audio preprocessing
+- Signal segmentation
+- Quality assessment
+- Phone-to-PCG processing
+- Mel spectrogram generation
+
+### ⏳ Phase 5 — Dataset Construction
+- Dataset Builder
+- Dataset Index
+- HeartSoundDataset
+- Data splits
+- Data augmentation
+
+### ⏳ Phase 6 — Audio-JEPA Self-Supervised Learning
+- Encoder
+- Target Encoder
+- Predictor
+- EMA updates
+- JEPA loss
+- Pretraining
+
+### ⏳ Phase 7 — Downstream Classification
+- Pooling strategies
+- Linear classifier
+- Fine-tuning experiments
+
+### ⏳ Phase 8 — Evaluation & Benchmarking
+- Performance metrics
+- ROC curves
+- Confusion matrix
+- Embedding visualization
+- Baseline comparison
+
+### ⏳ Phase 9 — Explainability & Visualization
+- Grad-CAM
+- Attention maps
+- Feature visualization
+
+### ⏳ Phase 10 — Inference & Deployment
+- Prediction pipeline
+- Mobile recording inference
+- Checkpoint loading
+- Model export
+
+---
+
+# Documentation
+
+Detailed project documentation is available in the **docs/** directory.
+
+| Document | Description |
+|-----------|-------------|
+| **docs/ARCHITECTURE_EVOLUTION.md** | Research evolution, previous repositories, design decisions, architecture transition, and code reuse strategy |
+| **docs/ARCHITECTURE.md** *(Coming Soon)* | Complete system architecture |
+| **docs/PIPELINE.md** *(Coming Soon)* | End-to-end preprocessing and training pipeline |
+| **docs/DATASETS.md** *(Coming Soon)* | Dataset preparation and organization |
+| **docs/TRAINING.md** *(Coming Soon)* | Training procedures and configuration |
+
+---
+
+# Research Direction
+
+This repository explores the transition from **contrastive representation learning** toward **predictive representation learning** for heart sound analysis.
+
+The central research objective is to investigate whether **Audio-JEPA** can learn more informative and transferable heart sound representations than previous approaches such as TS2Vec and Supervised Contrastive Learning.
+
+---
+
+# Acknowledgements
+
+This work builds upon previous internal research involving:
+
+- Heart sound preprocessing
+- TS2Vec representation learning
+- Supervised Contrastive Learning (SupCon)
+
+Validated preprocessing techniques and engineering practices are reused whenever appropriate, while the core learning framework has been redesigned around Audio-JEPA.
+
+For detailed information about the evolution of the project, previous repositories, and code reuse strategy, please refer to:
+
+**📖 `docs/ARCHITECTURE_EVOLUTION.md`**
+
