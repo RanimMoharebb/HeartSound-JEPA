@@ -56,3 +56,8 @@ data/spectrograms/*
 database/*.db
 database/*.sqlite
 database/*.sqlite3
+
+
+extra/
+OLD REPOs/
+

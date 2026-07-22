@@ -85,6 +85,12 @@ Main steps include:
 - Metadata generation
 - Dataset indexing
 
+Output
+
+- Mel spectrogram segments
+
+These become the training samples
+
 ---
 
 ## Phase 2 — Audio-JEPA Pretraining
@@ -105,6 +111,30 @@ Components include:
 
 The encoder learns to predict hidden representations rather than reconstructing the signal or comparing positive and negative pairs.
 
+
+
+No reconstruction.
+No decoder.
+No pixel loss.
+
+Only latent prediction.
+
+Exactly how Audio-JEPA works. :contentReference[oaicite:5]{index=5}
+
+After training
+
+discard
+
+- predictor
+- EMA encoder
+
+Keep only
+
+- Context Encoder
+
+This becomes the pretrained encoder.
+
+
 ---
 
 ## Phase 3 — Downstream Classification
@@ -112,6 +142,8 @@ The encoder learns to predict hidden representations rather than reconstructing 
 <p align="center">
 <img src="docs/architecture/Phase%203.png" width="900">
 </p>
+
+classification head (= Pooling)
 
 After self-supervised pretraining, the learned encoder is reused for downstream tasks.
 
