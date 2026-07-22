@@ -17,7 +17,7 @@ Normalize
 Mel Spectrogram (later)
 """
 
-from pathlib import Path
+# from pathlib import Path
 
 import torch
 from torch.utils.data import Dataset
@@ -47,6 +47,9 @@ class HeartSoundDataset(Dataset):
         self.lowcut = filter_cfg["lowcut"]
         self.highcut = filter_cfg["highcut"]
         self.filter_order = filter_cfg["order"]
+
+        # Create one Mel Spectrogram generator
+        self.mel_generator = MelSpectrogramGenerator()     
 
     def __len__(self):
 
