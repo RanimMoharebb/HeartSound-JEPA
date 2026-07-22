@@ -27,6 +27,7 @@ from preprocessing.filters import bandpass_filter
 from preprocessing.normalization import robust_normalize
 from utils.config import CONFIGS
 
+from preprocessing.spectrogram import MelSpectrogramGenerator
 
 class HeartSoundDataset(Dataset):
 
@@ -68,13 +69,19 @@ class HeartSoundDataset(Dataset):
 
         signal = robust_normalize(signal)
 
-        return signal
+        mel = self.mel_generator(signal)
+
+        return mel
 
     def __getitem__(self, index):
 
         signal = self.preprocess(self.file_paths[index])
 
         signal = torch.tensor(signal, dtype=torch.float32)
+
+        # Add channel dimension
+        # (1, n_mels, time_frames)
+        signal = signal.unsqueeze(0)
 
         if self.labels is None:
             return signal
