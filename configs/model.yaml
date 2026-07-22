@@ -1,0 +1,23 @@
+encoder:
+
+  embedding_dim: 768
+
+  num_layers: 12
+
+  dropout: 0.1
+
+predictor:
+
+  hidden_dim: 1024
+
+  num_layers: 2
+
+ema:
+
+  decay: 0.996
+
+masking:
+
+  patch_size: 16
+
+  mask_ratio: 0.4

@@ -1,0 +1,25 @@
+pretraining:
+
+  batch_size: 32
+
+  epochs: 300
+
+  learning_rate: 0.0003
+
+  weight_decay: 0.05
+
+fine_tuning:
+
+  batch_size: 32
+
+  epochs: 50
+
+  learning_rate: 0.0001
+
+checkpoint:
+
+  save_every: 10
+
+logging:
+
+  tensorboard: true

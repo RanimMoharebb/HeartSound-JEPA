@@ -1,0 +1,22 @@
+sample_rate: 1000
+
+filter:
+  lowcut: 25
+  highcut: 400
+  order: 3
+
+normalization:
+  method: robust
+
+segmentation:
+  enabled: true
+  method: springer
+  min_cycle_length: 0.4
+  max_cycle_length: 1.8
+
+mel_spectrogram:
+  n_fft: 1024
+  hop_length: 256
+  n_mels: 128
+  f_min: 20
+  f_max: 500
