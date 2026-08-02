@@ -10,9 +10,9 @@ normalization:
 
 segmentation:
   enabled: true
-  method: springer
-  min_cycle_length: 0.4
-  max_cycle_length: 1.8
+  method: fixed_window
+  window_size_seconds: 2
+  hop_size_seconds: 1
 
 mel_spectrogram:
   n_fft: 1024
