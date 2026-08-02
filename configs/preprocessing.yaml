@@ -19,4 +19,4 @@ mel_spectrogram:
   hop_length: 256
   n_mels: 128
   f_min: 20
-  f_max: 500
+  f_max: 400
