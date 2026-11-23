@@ -61,3 +61,9 @@ database/*.sqlite3
 extra/
 OLD REPOs/
 
+
+data/
+
+evaluation/embeddings/
+
+evaluation/results/
