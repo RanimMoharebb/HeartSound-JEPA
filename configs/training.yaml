@@ -1,25 +1,24 @@
 pretraining:
-
   batch_size: 32
-
-  epochs: 300
-
+  epochs: 50
   learning_rate: 0.0003
-
+  min_learning_rate: 0.00001
   weight_decay: 0.05
+  warmup_epochs: 5
+  grad_clip: 1.0
+  loss_type: "smooth_l1"  # "smooth_l1", "mse", or "cosine"
 
 fine_tuning:
-
   batch_size: 32
-
-  epochs: 50
-
+  epochs: 40
   learning_rate: 0.0001
+  weight_decay: 0.01
+  warmup_epochs: 3
+  grad_clip: 1.0
+  class_weight: "balanced"
 
 checkpoint:
-
-  save_every: 10
+  save_every: 5
 
 logging:
-
   tensorboard: true

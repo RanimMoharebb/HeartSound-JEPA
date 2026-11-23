@@ -11,12 +11,12 @@ normalization:
 segmentation:
   enabled: true
   method: fixed_window
-  window_size_seconds: 2
-  hop_size_seconds: 1
+  window_size_seconds: 5
+  hop_size_seconds: 2.5
 
 mel_spectrogram:
   n_fft: 1024
-  hop_length: 256
+  hop_length: 64
   n_mels: 128
   f_min: 20
   f_max: 400
