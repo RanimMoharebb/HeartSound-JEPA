@@ -7,6 +7,9 @@ Loads heart sound recordings (WAV/FLAC) with high performance and automatic resa
 
 from __future__ import annotations
 
+import os
+os.environ.setdefault("LOKY_MAX_CPU_COUNT", "4")
+
 from pathlib import Path
 import librosa
 import numpy as np
@@ -51,10 +54,11 @@ def load_audio(
 
     # Resample if sample rates differ
     if original_sr != target_sr:
-        signal_data = librosa.resample(
-            signal_data,
-            orig_sr=original_sr,
-            target_sr=target_sr,
-        ).astype(np.float32)
+        from math import gcd
+        from scipy.signal import resample_poly
+        g = gcd(original_sr, target_sr)
+        up = target_sr // g
+        down = original_sr // g
+        signal_data = resample_poly(signal_data, up, down).astype(np.float32)
 
     return signal_data, target_sr

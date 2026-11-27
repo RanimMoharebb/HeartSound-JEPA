@@ -41,29 +41,32 @@ Existing deep learning and self-supervised architectures for audio and PCG analy
 - Combines Multiple-Instance Learning (MIL) gated attention with Top-$K$ peak window feature extraction ($k=\min(3, W)$).
 - Dynamically assigns high attention weights to pathological cardiac windows while explicitly retaining maximum-energy anomaly representations, solving the long-standing signal dilution problem.
 
-### Contribution 3: Calibrated Ensemble & Multi-Objective Operational Regimes
-- Integrates a soft-voting ensemble probe blending regularized Logistic Regression and Platt-calibrated Support Vector Machines (`SVC`).
-- Validates three distinct clinical decision thresholds:
-  1. **Balanced Clinical Mode ($\theta = 0.50$)**: 88.07% Accuracy, 0.9368 ROC-AUC, 0.8262 F1-Macro.
-  2. **Youden Diagnostic Mode ($\theta = 0.42$)**: 80.81% Sensitivity (Abnormal Recall), reducing False Negatives down to **19**.
-  3. **High-Precision Triage Mode ($\theta = 0.60$)**: 93.80% Specificity (Normal Recall), reducing False Positives to **24**.
+### Contribution 3: Fold-Isolated Deep-Ensemble Probe & Multi-Objective Operational Regimes
+- Integrates a fold-isolated calibrated deep ensemble combining a non-linear neural probe (512D -> 256D) and regularized class-weighted Logistic Regression over unit-sphere normalized representations (`StandardScaler` + `Normalizer(norm='l2')`).
+- Validates four clinical decision thresholds calibrated strictly on Out-Of-Fold (OOF) cross-validation predictions:
+  1. **Standard Default Mode ($\theta = 0.50$)**: **88.89% Accuracy**, **0.9526 ROC-AUC**, **82.83% Sensitivity**, **90.44% Specificity**, **0.8403 F1-Macro**, cutting False Negatives to **17**.
+  2. **OOF-Calibrated Balanced Mode ($\theta = 0.56$)**: **89.09% Accuracy**, **70.54% Precision**, **79.80% Sensitivity**, **91.47% Specificity**, **0.8396 F1-Macro**.
+  3. **High-Precision Triage Mode ($\theta = 0.75$)**: **90.74% Accuracy**, **95.87% Specificity**, **81.40% Precision**, **0.8498 F1-Macro**, reducing False Positives down to **16**.
+  4. **Youden Diagnostic Mode ($\theta = 0.36$)**: **89.90% Sensitivity** (Abnormal Recall), **87.97% Balanced Accuracy**, cutting False Negatives down to **10**.
 
 ---
 
 ## 4. Summary of Paper Claims & Benchmark Results
 
 ```
-+-----------------------------------------------------------------------------------+
-|                            HEARTSOUND-JEPA BENCHMARK                              |
-+-----------------------------------+------------------+--------------------+-------+
-| Metric                            | Previous Baseline| Optimized JEPA     | Rel.  |
-+-----------------------------------+------------------+--------------------+-------+
-| ROC-AUC                           |      0.8728      |     0.9368         | +7.3% |
-| Accuracy                          |      77.78%      |     88.07%         | +13.2%|
-| Balanced Accuracy                 |      77.78%      |     84.61%         | +8.8% |
-| Sensitivity (Abnormal Recall)     |      77.78%      |  78.79% (80.81% Y) | +3.9% |
-| Specificity (Normal Recall)       |      77.78%      |     90.44%         | +16.3%|
-| F1-Score (Macro)                  |      0.5878      |     0.8262         | +40.6%|
-| Precision                         |      47.24%      |     67.83%         | +43.6%|
-+-----------------------------------+------------------+--------------------+-------+
++-----------------------------------------------------------------------------------------+
+|                               HEARTSOUND-JEPA BENCHMARK                                 |
++-----------------------------------+--------------------+------------------------+-------+
+| Metric                            | Stage 1 (Baseline) | Stage 5 (Standard θ=.5)| Rel.  |
++-----------------------------------+--------------------+------------------------+-------+
+| ROC-AUC                           |       0.8728       |         0.9526         | +9.1% |
+| Accuracy                          |       77.78%       |         88.89%         | +14.3%|
+| Balanced Accuracy                 |       77.78%       |         86.63%         | +11.4%|
+| Sensitivity (Abnormal Recall)     |       77.78%       |   82.83% (89.90% Y)    | +6.5% |
+| Specificity (Normal Recall)       |       77.78%       |   90.44% (95.87% HP)   | +16.3%|
+| F1-Score (Macro)                  |       0.5878       |         0.8403         | +43.0%|
+| Precision                         |       47.24%       |   68.91% (81.40% HP)   | +45.9%|
+| False Negatives (Missed Abnormal) |         22         |      17 (10 Y)         | -22.7%|
+| False Positives (False Alarms)    |         86         |      37 (16 HP)        | -57.0%|
++-----------------------------------+--------------------+------------------------+-------+
 ```
